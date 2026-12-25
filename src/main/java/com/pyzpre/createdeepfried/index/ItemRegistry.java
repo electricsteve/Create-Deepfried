@@ -5,8 +5,8 @@ import static com.pyzpre.createdeepfried.CreateDeepfried.REGISTRATE;
 
 import com.mojang.serialization.Codec;
 import com.pyzpre.createdeepfried.item.GlowBerryDonut;
-import com.pyzpre.createdeepfried.item.Yuca;
 import com.pyzpre.createdeepfried.item.LavaChicken;
+import com.pyzpre.createdeepfried.item.Yuca;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
@@ -21,7 +21,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Function;
-
 
 public class ItemRegistry {
     private static final String NORTH_AMERICA = "north_america";

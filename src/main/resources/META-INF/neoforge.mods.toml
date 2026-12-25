@@ -9,10 +9,10 @@ displayName = "${mod_name}"
 logoFile = "icon.png"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
+displayURL = "https://modrinth.com/mod/create-deepfried"
 
-# The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
 [[mixins]]
-config="${mod_id}.mixins.json"
+config = "${mod_id}.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"
@@ -30,13 +30,13 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "create"
 type = "required"
-versionRange = "[6.0.10,6.1.0)"
+versionRange = "${create_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "create_bic_bit"
 mandatory = true
-versionRange = "[1.0.4,1.1.0)"
+versionRange = "${bitterballen_version_range}"
 ordering = "NONE"
 side = "BOTH"

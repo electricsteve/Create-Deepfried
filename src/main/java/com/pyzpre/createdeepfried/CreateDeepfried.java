@@ -1,6 +1,5 @@
 package com.pyzpre.createdeepfried;
 
-
 import com.pyzpre.createdeepfried.events.LootTables;
 import com.pyzpre.createdeepfried.index.ItemRegistry;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -9,11 +8,18 @@ import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 
 import net.createmod.catnip.lang.FontHelper;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import java.util.concurrent.CompletableFuture;
 
 @Mod(CreateDeepfried.MOD_ID)
 public class CreateDeepfried {
@@ -25,13 +31,22 @@ public class CreateDeepfried {
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item)))
         );
 
+    public static ResourceLocation asResource(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+
     public CreateDeepfried(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);
 
         ItemRegistry.register(eventBus);
         LootTables.register();
         CreateDeepfriedTabs.register(eventBus);
+    }
 
-//        NeoForge.EVENT_BUS.register(this);
+    private void dataGen(GatherDataEvent event) {
+        DataGenerator generator = event.getGenerator();
+        PackOutput output = generator.getPackOutput();
+        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
     }
 }
