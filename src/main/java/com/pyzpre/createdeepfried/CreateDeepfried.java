@@ -1,7 +1,7 @@
 package com.pyzpre.createdeepfried;
 
 import com.pyzpre.createdeepfried.events.LootTables;
-import com.pyzpre.createdeepfried.index.ItemRegistry;
+import com.pyzpre.createdeepfried.index.CDItems;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
@@ -38,7 +38,7 @@ public class CreateDeepfried {
     public CreateDeepfried(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);
 
-        ItemRegistry.register(eventBus);
+        CDItems.register(eventBus);
         LootTables.register();
         CreateDeepfriedTabs.register(eventBus);
     }

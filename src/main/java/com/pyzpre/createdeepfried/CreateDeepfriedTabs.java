@@ -1,7 +1,7 @@
 package com.pyzpre.createdeepfried;
 
 import com.pyzpre.createbitterballen.index.CBFluids;
-import com.pyzpre.createdeepfried.index.ItemRegistry;
+import com.pyzpre.createdeepfried.index.CDItems;
 import com.simibubi.create.compat.Mods;
 
 import net.minecraft.core.Holder;
@@ -33,48 +33,48 @@ public class CreateDeepfriedTabs {
     }
 
     private static void buildBaseContents(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
-        output.accept(ItemRegistry.RAW_CORN_DOG);
-        output.accept(ItemRegistry.CORN_DOG);
-        output.accept(ItemRegistry.RAW_CHICKEN_NUGGETS);
-        output.accept(ItemRegistry.CHICKEN_NUGGETS);
-        output.accept(ItemRegistry.YUCA);
-        output.accept(ItemRegistry.YUCA_FRIES);
-        output.accept(ItemRegistry.CHEESE_CURD);
-        output.accept(ItemRegistry.RAW_SPRINGROLL);
-        output.accept(ItemRegistry.SPRINGROLL);
-        output.accept(ItemRegistry.RAW_TEMPURA);
-        output.accept(ItemRegistry.TEMPURA);
-        output.accept(ItemRegistry.CALAMARI);
-        output.accept(ItemRegistry.RAW_DONUT);
-        output.accept(ItemRegistry.DONUT);
-        output.accept(ItemRegistry.COATED_DONUT);
-        output.accept(ItemRegistry.HONEY_GLAZED_DONUT);
-        output.accept(ItemRegistry.CHOCOLATE_GLAZED_DONUT);
-        output.accept(ItemRegistry.SWEET_BERRY_HONEY_GLAZED_DONUT);
-        output.accept(ItemRegistry.SWEET_BERRY_CHOCOLATE_GLAZED_DONUT);
-        output.accept(ItemRegistry.GLOW_BERRY_HONEY_GLAZED_DONUT);
-        output.accept(ItemRegistry.GLOW_BERRY_CHOCOLATE_GLAZED_DONUT);
-        output.accept(ItemRegistry.BERLINER);
-        output.accept(ItemRegistry.HONEY_BERLINER);
-        output.accept(ItemRegistry.CHOCOLATE_BERLINER);
-        output.accept(ItemRegistry.COATED_BERLINER);
-        output.accept(ItemRegistry.COATED_HONEY_BERLINER);
-        output.accept(ItemRegistry.COATED_CHOCOLATE_BERLINER);
-        output.accept(ItemRegistry.APPLE_SLICES);
-        output.accept(ItemRegistry.APFELKUCHLE);
-        output.accept(ItemRegistry.DEEPFRIED_CHOCOLATE_BAR);
-        output.accept(ItemRegistry.FISH_AND_CHIPS);
-        output.accept(ItemRegistry.FRIED_CHICKEN);
-        output.accept(ItemRegistry.LAVA_CHICKEN);
+        output.accept(CDItems.RAW_CORN_DOG);
+        output.accept(CDItems.CORN_DOG);
+        output.accept(CDItems.RAW_CHICKEN_NUGGETS);
+        output.accept(CDItems.CHICKEN_NUGGETS);
+        output.accept(CDItems.YUCA);
+        output.accept(CDItems.YUCA_FRIES);
+        output.accept(CDItems.CHEESE_CURD);
+        output.accept(CDItems.RAW_SPRINGROLL);
+        output.accept(CDItems.SPRINGROLL);
+        output.accept(CDItems.RAW_TEMPURA);
+        output.accept(CDItems.TEMPURA);
+        output.accept(CDItems.CALAMARI);
+        output.accept(CDItems.RAW_DONUT);
+        output.accept(CDItems.DONUT);
+        output.accept(CDItems.COATED_DONUT);
+        output.accept(CDItems.HONEY_GLAZED_DONUT);
+        output.accept(CDItems.CHOCOLATE_GLAZED_DONUT);
+        output.accept(CDItems.SWEET_BERRY_HONEY_GLAZED_DONUT);
+        output.accept(CDItems.SWEET_BERRY_CHOCOLATE_GLAZED_DONUT);
+        output.accept(CDItems.GLOW_BERRY_HONEY_GLAZED_DONUT);
+        output.accept(CDItems.GLOW_BERRY_CHOCOLATE_GLAZED_DONUT);
+        output.accept(CDItems.BERLINER);
+        output.accept(CDItems.HONEY_BERLINER);
+        output.accept(CDItems.CHOCOLATE_BERLINER);
+        output.accept(CDItems.COATED_BERLINER);
+        output.accept(CDItems.COATED_HONEY_BERLINER);
+        output.accept(CDItems.COATED_CHOCOLATE_BERLINER);
+        output.accept(CDItems.APPLE_SLICES);
+        output.accept(CDItems.APFELKUCHLE);
+        output.accept(CDItems.DEEPFRIED_CHOCOLATE_BAR);
+        output.accept(CDItems.FISH_AND_CHIPS);
+        output.accept(CDItems.FRIED_CHICKEN);
+        output.accept(CDItems.LAVA_CHICKEN);
         // Check if Farmer's Delight is loaded before adding these foods
         if (ModList.get().isLoaded(Mods.FARMERSDELIGHT.id())) {
-            output.accept(ItemRegistry.RAW_ONION_RINGS);
-            output.accept(ItemRegistry.ONION_RINGS);
-            output.accept(ItemRegistry.BLOOMING_ONION);
-            output.accept(ItemRegistry.RAW_PANZEROTTO);
-            output.accept(ItemRegistry.PANZEROTTO);
-            output.accept(ItemRegistry.RAW_ARANCINI);
-            output.accept(ItemRegistry.ARANCINI);
+            output.accept(CDItems.RAW_ONION_RINGS);
+            output.accept(CDItems.ONION_RINGS);
+            output.accept(CDItems.BLOOMING_ONION);
+            output.accept(CDItems.RAW_PANZEROTTO);
+            output.accept(CDItems.PANZEROTTO);
+            output.accept(CDItems.RAW_ARANCINI);
+            output.accept(CDItems.ARANCINI);
         }
     }
 }

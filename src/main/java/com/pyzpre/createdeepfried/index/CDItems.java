@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Function;
 
-public class ItemRegistry {
+public class CDItems {
     private static final String NORTH_AMERICA = "north_america";
     private static final String SOUTH_AMERICA = "south_america";
     private static final String ASIA = "asia";

@@ -1,6 +1,6 @@
 package com.pyzpre.createdeepfried.mixin;
 
-import com.pyzpre.createdeepfried.index.ItemRegistry;
+import com.pyzpre.createdeepfried.index.CDItems;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -18,8 +18,8 @@ import java.util.List;
 public class ItemMixin {
     @Inject(method = "appendHoverText", at = @At("HEAD"))
     public void originTooltip(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag, CallbackInfo ci) {
-        if (stack.has(ItemRegistry.FOOD_ORIGIN)) {
-            String origin = stack.get(ItemRegistry.FOOD_ORIGIN);
+        if (stack.has(CDItems.FOOD_ORIGIN)) {
+            String origin = stack.get(CDItems.FOOD_ORIGIN);
             tooltipComponents.add(Component.translatable("item.create_deepfried." + origin));
         }
     }
