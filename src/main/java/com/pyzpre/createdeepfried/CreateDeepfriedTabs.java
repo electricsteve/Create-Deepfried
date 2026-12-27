@@ -1,7 +1,6 @@
 package com.pyzpre.createdeepfried;
 
 import com.pyzpre.createbitterballen.index.CBFluids;
-import com.pyzpre.createdeepfried.index.CDItems;
 import com.simibubi.create.compat.Mods;
 
 import net.minecraft.core.Holder;

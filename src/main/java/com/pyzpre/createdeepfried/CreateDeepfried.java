@@ -1,7 +1,5 @@
 package com.pyzpre.createdeepfried;
 
-import com.pyzpre.createdeepfried.events.LootTableInjections;
-import com.pyzpre.createdeepfried.index.CDItems;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
@@ -23,10 +21,16 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.concurrent.CompletableFuture;
@@ -47,10 +51,9 @@ public class CreateDeepfried {
         REGISTRATE.registerEventListeners(eventBus);
 
         CDItems.register(eventBus);
-        LootTableInjections.register();
         CreateDeepfriedTabs.register(eventBus);
-
         eventBus.addListener(CreateDeepfried::dataGen);
+        NeoForge.EVENT_BUS.addListener(CreateDeepfried::lootTableModifications);
     }
 
     private static void dataGen(GatherDataEvent event) {
@@ -58,6 +61,17 @@ public class CreateDeepfried {
         PackOutput output = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+    }
+
+    public static void lootTableModifications(LootTableLoadEvent event) {
+        if (event.getKey().equals(Blocks.DEAD_BUSH.getLootTable())) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                .name("yuca_drop")
+                .add(LootItem.lootTableItem(CDItems.YUCA.get()))
+                .when(LootItemRandomChanceCondition.randomChance(0.1f));
+
+            event.getTable().addPool(poolBuilder.build());
+        }
     }
 
     public static ResourceLocation asResource(String path) {

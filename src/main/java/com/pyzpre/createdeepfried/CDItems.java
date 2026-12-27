@@ -1,18 +1,18 @@
-package com.pyzpre.createdeepfried.index;
+package com.pyzpre.createdeepfried;
 
 import static com.pyzpre.createdeepfried.CreateDeepfried.MOD_ID;
 import static com.pyzpre.createdeepfried.CreateDeepfried.REGISTRATE;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.ASIA;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.CANADA;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.EUROPE;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.GERMANY;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.GREECE;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.ITALY;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.JAPAN;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.MINECRAFT;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.NORTH_AMERICA;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.SOUTH_AMERICA;
-import static com.pyzpre.createdeepfried.index.CDItems.Origin.UNITED_KINGDOM;
+import static com.pyzpre.createdeepfried.CDItems.Origin.ASIA;
+import static com.pyzpre.createdeepfried.CDItems.Origin.CANADA;
+import static com.pyzpre.createdeepfried.CDItems.Origin.EUROPE;
+import static com.pyzpre.createdeepfried.CDItems.Origin.GERMANY;
+import static com.pyzpre.createdeepfried.CDItems.Origin.GREECE;
+import static com.pyzpre.createdeepfried.CDItems.Origin.ITALY;
+import static com.pyzpre.createdeepfried.CDItems.Origin.JAPAN;
+import static com.pyzpre.createdeepfried.CDItems.Origin.MINECRAFT;
+import static com.pyzpre.createdeepfried.CDItems.Origin.NORTH_AMERICA;
+import static com.pyzpre.createdeepfried.CDItems.Origin.SOUTH_AMERICA;
+import static com.pyzpre.createdeepfried.CDItems.Origin.UNITED_KINGDOM;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
@@ -76,7 +76,7 @@ public class CDItems {
         BERLINER = f("berliner", GERMANY, 8, 0.2f).register(),
         COATED_BERLINER = f("coated_berliner", GERMANY, 9, 0.3f).register(),
         COATED_HONEY_BERLINER = f("coated_honey_berliner", GERMANY, 11, 0.6f).register(),
-        COATED_CHOCOLATE_BERLINER = f("coated_honey_berliner", GERMANY, 13, 0.9f).register(),
+        COATED_CHOCOLATE_BERLINER = f("coated_chocolate_berliner", GERMANY, 13, 0.9f).register(),
         HONEY_BERLINER = f("honey_filled_berliner", GERMANY, 10, 0.5f).register(),
         CHOCOLATE_BERLINER = f("chocolate_filled_berliner", GERMANY, 12, 0.8f).register(),
         DEEPFRIED_CHOCOLATE_BAR = f("deepfried_chocolate_bar", UNITED_KINGDOM, 10, 0.8f).register(),
