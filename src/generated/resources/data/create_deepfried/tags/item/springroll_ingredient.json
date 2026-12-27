@@ -1,10 +1,9 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:carrot",
     {
       "id": "farmersdelight:cabbage_leaf",
       "required": false
-    },
-    "minecraft:carrot"
+    }
   ]
 }
