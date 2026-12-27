@@ -56,58 +56,59 @@ public class CDItems {
             .persistent(Codec.STRING)
     );
 
+    @SuppressWarnings("unused")
     public static final ItemEntry<Item> NONE = null,
-        RAW_CORN_DOG = i("raw_corn_dog", NORTH_AMERICA).food(4, 0.2f)
+        RAW_CORN_DOG = f("raw_corn_dog", NORTH_AMERICA, 4, 0.2f)
             .effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
-        CORN_DOG = i("corn_dog", NORTH_AMERICA).food(8, 0.5f).register(),
-        RAW_CHICKEN_NUGGETS = i("raw_chicken_nuggets", NORTH_AMERICA).food(2, 0.2f)
+        CORN_DOG = f("corn_dog", NORTH_AMERICA, 8, 0.5f).register(),
+        RAW_CHICKEN_NUGGETS = f("raw_chicken_nuggets", NORTH_AMERICA, 2, 0.2f)
             .eatSeconds(0.8f).effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
-        CHICKEN_NUGGETS = i("chicken_nuggets", NORTH_AMERICA).food(4, 0.5f).register(),
-        YUCA = i("yuca", SOUTH_AMERICA).food(1, 0.2f).register(),
-        YUCA_FRIES = i("yuca_fries", SOUTH_AMERICA).food(5, 0.4f).register(),
-        RAW_SPRINGROLL = i("raw_springroll", ASIA).food(4, 0.2f).register(),
-        SPRINGROLL = i("springroll", ASIA).food(10, 0.5f).register(),
-        RAW_TEMPURA = i("raw_tempura", JAPAN).food(4, 0.2f).register(),
-        TEMPURA = i("tempura", JAPAN).food(12, 0.4f).register(),
-        CALAMARI = i("calamari", GREECE).food(5, 0.5f).register(),
-        APPLE_SLICES = i("apple_slices", EUROPE).food(2, 0.3f).eatSeconds(0.8f).register(),
-        APFELKUCHLE = i("apfelkuchle", GERMANY).food(4, 0.3f).eatSeconds(0.8f).register(),
-        BERLINER = i("berliner", GERMANY).food(8, 0.2f).register(),
-        COATED_BERLINER = i("coated_berliner", GERMANY).food(9, 0.3f).register(),
-        COATED_HONEY_BERLINER = i("coated_honey_berliner", GERMANY).food(11, 0.6f).register(),
-        COATED_CHOCOLATE_BERLINER = i("coated_honey_berliner", GERMANY).food(13, 0.9f).register(),
-        HONEY_BERLINER = i("honey_filled_berliner", GERMANY).food(10, 0.5f).register(),
-        CHOCOLATE_BERLINER = i("chocolate_filled_berliner", GERMANY).food(12, 0.8f).register(),
-        DEEPFRIED_CHOCOLATE_BAR = i("deepfried_chocolate_bar", UNITED_KINGDOM).food(10, 0.8f).register(),
-        FISH_AND_CHIPS = i("fish_and_chips", UNITED_KINGDOM).food(12, 0.8f).register(),
-        FRIED_CHICKEN = i("fried_chicken", UNITED_KINGDOM).food(8, 0.8f).register(),
-        CHEESE_CURD = i("cheese_curd", CANADA).food(8, 0.7f).register(),
-        RAW_DONUT = i("raw_donut", NORTH_AMERICA).food(2, 0.2f)
+        CHICKEN_NUGGETS = f("chicken_nuggets", NORTH_AMERICA, 4, 0.5f).register(),
+        YUCA = f("yuca", SOUTH_AMERICA, 1, 0.2f).register(),
+        YUCA_FRIES = f("yuca_fries", SOUTH_AMERICA, 5, 0.4f).register(),
+        RAW_SPRINGROLL = f("raw_springroll", ASIA, 4, 0.2f).register(),
+        SPRINGROLL = f("springroll", ASIA, 10, 0.5f).register(),
+        RAW_TEMPURA = f("raw_tempura", JAPAN, 4, 0.2f).register(),
+        TEMPURA = f("tempura", JAPAN, 12, 0.4f).register(),
+        CALAMARI = f("calamari", GREECE, 5, 0.5f).register(),
+        APPLE_SLICES = f("apple_slices", EUROPE, 2, 0.3f).eatSeconds(0.8f).register(),
+        APFELKUCHLE = f("apfelkuchle", GERMANY, 4, 0.3f).eatSeconds(0.8f).register(),
+        BERLINER = f("berliner", GERMANY, 8, 0.2f).register(),
+        COATED_BERLINER = f("coated_berliner", GERMANY, 9, 0.3f).register(),
+        COATED_HONEY_BERLINER = f("coated_honey_berliner", GERMANY, 11, 0.6f).register(),
+        COATED_CHOCOLATE_BERLINER = f("coated_honey_berliner", GERMANY, 13, 0.9f).register(),
+        HONEY_BERLINER = f("honey_filled_berliner", GERMANY, 10, 0.5f).register(),
+        CHOCOLATE_BERLINER = f("chocolate_filled_berliner", GERMANY, 12, 0.8f).register(),
+        DEEPFRIED_CHOCOLATE_BAR = f("deepfried_chocolate_bar", UNITED_KINGDOM, 10, 0.8f).register(),
+        FISH_AND_CHIPS = f("fish_and_chips", UNITED_KINGDOM, 12, 0.8f).register(),
+        FRIED_CHICKEN = f("fried_chicken", UNITED_KINGDOM, 8, 0.8f).register(),
+        CHEESE_CURD = f("cheese_curd", CANADA, 8, 0.7f).register(),
+        RAW_DONUT = f("raw_donut", NORTH_AMERICA, 2, 0.2f)
             .effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
-        DONUT = i("donut", NORTH_AMERICA).food(7, 0.2f).register(),
-        COATED_DONUT = i("coated_donut", NORTH_AMERICA).food(8, 0.3f).register(),
-        HONEY_GLAZED_DONUT = i("honey_glazed_donut", NORTH_AMERICA).food(9, 0.5f).register(),
-        CHOCOLATE_GLAZED_DONUT = i("chocolate_glazed_donut", NORTH_AMERICA).food(11, 0.8f).register(),
-        SWEET_BERRY_HONEY_GLAZED_DONUT = i("sweet_berry_honey_glazed_donut", NORTH_AMERICA).food(13, 0.8f).register(),
-        SWEET_BERRY_CHOCOLATE_GLAZED_DONUT = i("sweet_berry_chocolate_glazed_donut", NORTH_AMERICA).food(15, 0.8f).register(),
-        GLOW_BERRY_HONEY_GLAZED_DONUT = i("glow_berry_honey_glazed_donut", NORTH_AMERICA).food(13, 0.8f)
+        DONUT = f("donut", NORTH_AMERICA, 7, 0.2f).register(),
+        COATED_DONUT = f("coated_donut", NORTH_AMERICA, 8, 0.3f).register(),
+        HONEY_GLAZED_DONUT = f("honey_glazed_donut", NORTH_AMERICA, 9, 0.5f).register(),
+        CHOCOLATE_GLAZED_DONUT = f("chocolate_glazed_donut", NORTH_AMERICA, 11, 0.8f).register(),
+        SWEET_BERRY_HONEY_GLAZED_DONUT = f("sweet_berry_honey_glazed_donut", NORTH_AMERICA, 13, 0.8f).register(),
+        SWEET_BERRY_CHOCOLATE_GLAZED_DONUT = f("sweet_berry_chocolate_glazed_donut", NORTH_AMERICA, 15, 0.8f).register(),
+        GLOW_BERRY_HONEY_GLAZED_DONUT = f("glow_berry_honey_glazed_donut", NORTH_AMERICA, 13, 0.8f)
             .effect(MobEffects.GLOWING, 100, 0, 1f).register(),
-        GLOW_BERRY_CHOCOLATE_GLAZED_DONUT = i("glow_berry_chocolate_glazed_donut", NORTH_AMERICA).food(15, 0.8f)
+        GLOW_BERRY_CHOCOLATE_GLAZED_DONUT = f("glow_berry_chocolate_glazed_donut", NORTH_AMERICA, 15, 0.8f)
             .effect(MobEffects.GLOWING, 100, 0, 1f).register(),
-        LAVA_CHICKEN = i("lava_chicken", MINECRAFT).food(8, 0.8f)
+        LAVA_CHICKEN = f("lava_chicken", MINECRAFT, 8, 0.8f)
             .effect(MobEffects.FIRE_RESISTANCE, 3600, 0, 1f).register(),
 
     FARMERS_DELIGHT = null,
-        RAW_PANZEROTTO = i("raw_panzerotto", ITALY).food(4, 0.4f).register(),
-        PANZEROTTO = i("panzerotto", ITALY).food(12, 0.8f).register(),
-        RAW_ONION_RINGS = i("raw_onion_rings", UNITED_KINGDOM).food(2, 0.4f).register(),
-        ONION_RINGS = i("onion_rings", UNITED_KINGDOM).food(4, 0.8f).register(),
-        BLOOMING_ONION = i("blooming_onion", NORTH_AMERICA).food(7, 0.8f).register(),
-        RAW_ARANCINI = i("raw_arancini", ITALY).food(2, 0.2f).register(),
-        ARANCINI = i("arancini", ITALY).food(10, 0.8f).register();
+        RAW_PANZEROTTO = f("raw_panzerotto", ITALY, 4, 0.4f).register(),
+        PANZEROTTO = f("panzerotto", ITALY, 12, 0.8f).register(),
+        RAW_ONION_RINGS = f("raw_onion_rings", UNITED_KINGDOM, 2, 0.4f).register(),
+        ONION_RINGS = f("onion_rings", UNITED_KINGDOM, 4, 0.8f).register(),
+        BLOOMING_ONION = f("blooming_onion", NORTH_AMERICA, 7, 0.8f).register(),
+        RAW_ARANCINI = f("raw_arancini", ITALY, 2, 0.2f).register(),
+        ARANCINI = f("arancini", ITALY, 10, 0.8f).register();
 
-    private static Builder<Item> i(String id, Origin origin) {
-        return new Builder<>(id, Item::new).origin(origin);
+    private static Builder<Item> f(String id, Origin origin, int nutrition, float saturationModifier) {
+        return new Builder<>(id, Item::new).origin(origin).food(nutrition, saturationModifier);
     }
 
     @Setter
