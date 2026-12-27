@@ -82,7 +82,7 @@ public class CreateDeepfried {
         ItemStack stack = event.getItemStack();
         if (stack.has(CDItems.FOOD_ORIGIN)) {
             String origin = stack.get(CDItems.FOOD_ORIGIN);
-            event.getToolTip().add(1, Component.translatable("originitem.create_deepfried." + origin));
+            event.getToolTip().add(1, Component.translatable("origin.create_deepfried." + origin));
         }
     }
 
