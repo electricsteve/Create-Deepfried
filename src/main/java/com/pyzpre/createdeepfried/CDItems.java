@@ -1,7 +1,5 @@
 package com.pyzpre.createdeepfried;
 
-import static com.pyzpre.createdeepfried.CreateDeepfried.MOD_ID;
-import static com.pyzpre.createdeepfried.CreateDeepfried.REGISTRATE;
 import static com.pyzpre.createdeepfried.CDItems.Origin.ASIA;
 import static com.pyzpre.createdeepfried.CDItems.Origin.CANADA;
 import static com.pyzpre.createdeepfried.CDItems.Origin.EUROPE;
@@ -13,6 +11,8 @@ import static com.pyzpre.createdeepfried.CDItems.Origin.MINECRAFT;
 import static com.pyzpre.createdeepfried.CDItems.Origin.NORTH_AMERICA;
 import static com.pyzpre.createdeepfried.CDItems.Origin.SOUTH_AMERICA;
 import static com.pyzpre.createdeepfried.CDItems.Origin.UNITED_KINGDOM;
+import static com.pyzpre.createdeepfried.CreateDeepfried.MOD_ID;
+import static com.pyzpre.createdeepfried.CreateDeepfried.REGISTRATE;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
@@ -71,30 +71,41 @@ public class CDItems {
         RAW_TEMPURA = f("raw_tempura", JAPAN, 4, 0.2f).register(),
         TEMPURA = f("tempura", JAPAN, 12, 0.4f).register(),
         CALAMARI = f("calamari", GREECE, 5, 0.5f).register(),
-        APPLE_SLICES = f("apple_slices", EUROPE, 2, 0.3f).eatSeconds(0.8f).register(),
-        APFELKUCHLE = f("apfelkuchle", GERMANY, 4, 0.3f).eatSeconds(0.8f).register(),
+        APPLE_SLICES = f("apple_slices", EUROPE, 2, 0.3f).eatSeconds(0.8f)
+            .lang("Apple Slice").register(),
+        APFELKUCHLE = f("apfelkuchle", GERMANY, 4, 0.3f).eatSeconds(0.8f)
+            .lang("Apfelküchle").register(),
         BERLINER = f("berliner", GERMANY, 8, 0.2f).register(),
-        COATED_BERLINER = f("coated_berliner", GERMANY, 9, 0.3f).register(),
-        COATED_HONEY_BERLINER = f("coated_honey_berliner", GERMANY, 11, 0.6f).register(),
-        COATED_CHOCOLATE_BERLINER = f("coated_chocolate_berliner", GERMANY, 13, 0.9f).register(),
+        COATED_BERLINER = f("coated_berliner", GERMANY, 9, 0.3f)
+            .lang("Sugar Coated Berliner").register(),
+        COATED_HONEY_BERLINER = f("coated_honey_berliner", GERMANY, 11, 0.6f)
+            .lang("Sugar Coated Honey Filled Berliner").register(),
+        COATED_CHOCOLATE_BERLINER = f("coated_chocolate_berliner", GERMANY, 13, 0.9f)
+            .lang("Sugar Coated Chocolate Filled Berliner").register(),
         HONEY_BERLINER = f("honey_filled_berliner", GERMANY, 10, 0.5f).register(),
         CHOCOLATE_BERLINER = f("chocolate_filled_berliner", GERMANY, 12, 0.8f).register(),
-        DEEPFRIED_CHOCOLATE_BAR = f("deepfried_chocolate_bar", UNITED_KINGDOM, 10, 0.8f).register(),
+        DEEPFRIED_CHOCOLATE_BAR = f("deepfried_chocolate_bar", UNITED_KINGDOM, 10, 0.8f)
+            .lang("Deepfried Bar of Chocolate").register(),
         FISH_AND_CHIPS = f("fish_and_chips", UNITED_KINGDOM, 12, 0.8f).register(),
         FRIED_CHICKEN = f("fried_chicken", UNITED_KINGDOM, 8, 0.8f).register(),
         CHEESE_CURD = f("cheese_curd", CANADA, 8, 0.7f).register(),
         RAW_DONUT = f("raw_donut", NORTH_AMERICA, 2, 0.2f)
             .effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
         DONUT = f("donut", NORTH_AMERICA, 7, 0.2f).register(),
-        COATED_DONUT = f("coated_donut", NORTH_AMERICA, 8, 0.3f).register(),
+        COATED_DONUT = f("coated_donut", NORTH_AMERICA, 8, 0.3f)
+            .lang("Sugar Coated Donut").register(),
         HONEY_GLAZED_DONUT = f("honey_glazed_donut", NORTH_AMERICA, 9, 0.5f).register(),
         CHOCOLATE_GLAZED_DONUT = f("chocolate_glazed_donut", NORTH_AMERICA, 11, 0.8f).register(),
-        SWEET_BERRY_HONEY_GLAZED_DONUT = f("sweet_berry_honey_glazed_donut", NORTH_AMERICA, 13, 0.8f).register(),
-        SWEET_BERRY_CHOCOLATE_GLAZED_DONUT = f("sweet_berry_chocolate_glazed_donut", NORTH_AMERICA, 15, 0.8f).register(),
+        SWEET_BERRY_HONEY_GLAZED_DONUT = f("sweet_berry_honey_glazed_donut", NORTH_AMERICA, 13, 0.8f)
+            .lang("Sweet Berry Topped Honey Glazed Donut").register(),
+        SWEET_BERRY_CHOCOLATE_GLAZED_DONUT = f("sweet_berry_chocolate_glazed_donut", NORTH_AMERICA, 15, 0.8f)
+            .lang("Sweet Berry Topped Chocolate Glazed Donut").register(),
         GLOW_BERRY_HONEY_GLAZED_DONUT = f("glow_berry_honey_glazed_donut", NORTH_AMERICA, 13, 0.8f)
-            .effect(MobEffects.GLOWING, 100, 0, 1f).register(),
+            .effect(MobEffects.GLOWING, 100, 0, 1f)
+            .lang("Glow Berry Topped Honey Glazed Donut").register(),
         GLOW_BERRY_CHOCOLATE_GLAZED_DONUT = f("glow_berry_chocolate_glazed_donut", NORTH_AMERICA, 15, 0.8f)
-            .effect(MobEffects.GLOWING, 100, 0, 1f).register(),
+            .effect(MobEffects.GLOWING, 100, 0, 1f)
+            .lang("Glow Berry Topped Chocolate Glazed Donut").register(),
         LAVA_CHICKEN = f("lava_chicken", MINECRAFT, 8, 0.8f)
             .effect(MobEffects.FIRE_RESISTANCE, 3600, 0, 1f).register(),
 

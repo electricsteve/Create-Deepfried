@@ -4,6 +4,8 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
+import com.tterrag.registrate.providers.ProviderType;
+import com.tterrag.registrate.providers.RegistrateLangProvider;
 
 import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.core.HolderLookup;
@@ -49,7 +51,7 @@ public class CreateDeepfried {
 
     public CreateDeepfried(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);
-
+        REGISTRATE.addDataGenerator(ProviderType.LANG, CreateDeepfried::lang);
         CDItems.register(eventBus);
         CreateDeepfriedTabs.register(eventBus);
         eventBus.addListener(CreateDeepfried::dataGen);
@@ -102,5 +104,23 @@ public class CreateDeepfried {
             }
             event.getToolTip().add(1, effectText.withStyle(effectInstance.getEffect().value().getCategory().getTooltipFormatting()));
         }
+    }
+
+    private static void lang(RegistrateLangProvider provider) {
+        provider.add("itemGroup.create_deepfried", "Create: Deepfried");
+        provider.add("item.create_deepfried.yuca.tooltip.summary", "Can be harvested from breaking _Dead Bushes_.");
+        provider.add("origin.create_deepfried.africa", "§7African §f");
+        provider.add("origin.create_deepfried.asia", "§7Asian §f");
+        provider.add("origin.create_deepfried.canada", "§7North American §f");
+        provider.add("origin.create_deepfried.europe", "§7European §f");
+        provider.add("origin.create_deepfried.germany", "§7European §f");
+        provider.add("origin.create_deepfried.greece", "§7European §f");
+        provider.add("origin.create_deepfried.italy", "§7European §f");
+        provider.add("origin.create_deepfried.japan", "§7Asian §f");
+        provider.add("origin.create_deepfried.minecraft", "§7Minecraft §f");
+        provider.add("origin.create_deepfried.north_america", "§7North American §f");
+        provider.add("origin.create_deepfried.oceania", "§7Oceanian §f");
+        provider.add("origin.create_deepfried.south_america", "§7South American §f");
+        provider.add("origin.create_deepfried.united_kingdom", "§7European §f");
     }
 }
