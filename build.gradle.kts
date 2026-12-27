@@ -4,6 +4,7 @@ plugins {
     id("maven-publish")
     id("net.neoforged.moddev")
     id("me.modmuss50.mod-publish-plugin") version "2.2.1"
+    id("io.freefair.lombok") version "9.8.3"
 }
 
 // Versioning

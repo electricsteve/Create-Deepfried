@@ -3,24 +3,38 @@ package com.pyzpre.createdeepfried.index;
 import static com.pyzpre.createdeepfried.CreateDeepfried.MOD_ID;
 import static com.pyzpre.createdeepfried.CreateDeepfried.REGISTRATE;
 
+import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.pyzpre.createdeepfried.item.GlowBerryDonut;
 import com.pyzpre.createdeepfried.item.LavaChicken;
 import com.pyzpre.createdeepfried.item.Yuca;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodConstants;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Locale;
+import java.util.Optional;
 import java.util.function.Function;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 
 public class CDItems {
     private static final String NORTH_AMERICA = "north_america";
@@ -116,5 +130,81 @@ public class CDItems {
 
     public static void register(IEventBus modBus) {
         DATA_COMPONENT_REGISTRAR.register(modBus);
+    }
+
+    private static Builder<Item> i(String id, Origin origin) {
+        return new Builder<>(id, Item::new).origin(origin);
+    }
+
+    @Setter
+    @Getter
+    @Accessors(fluent = true)
+    @RequiredArgsConstructor
+    private static class Builder<T extends Item> {
+        private final String id;
+        private final NonNullFunction<Item.Properties, T> itemConstructor;
+
+        private boolean notFood;
+        private int nutrition;
+        private float saturationModifier;
+        private float eatSeconds = 1.6f;
+        private boolean canAlwaysEat;
+        private ItemStack usingConvertsTo;
+        private ImmutableList.Builder<FoodProperties.PossibleEffect> effects = ImmutableList.builder();
+
+        private String lang;
+        private Origin origin;
+
+        public Builder<T> food(int nutrition, float saturationModifier) {
+            this.nutrition = nutrition;
+            this.saturationModifier = saturationModifier;
+            return this;
+        }
+
+        public Builder<T> effect(Holder<MobEffect> effect, int duration, int amplifier, float probability) {
+            this.effects.add(new FoodProperties.PossibleEffect(() -> new MobEffectInstance(effect, duration, amplifier),
+                probability));
+            return this;
+        }
+
+        public ItemEntry<T> register() {
+            ItemBuilder<T, CreateRegistrate> builder = REGISTRATE.item(id, itemConstructor)
+                .properties(p -> {
+                    if (!this.notFood) {
+                        FoodProperties foodProperties = new FoodProperties(
+                            this.nutrition, FoodConstants.saturationByModifier(this.nutrition, this.saturationModifier),
+                            this.canAlwaysEat, this.eatSeconds, this.usingConvertsTo != null ?
+                            Optional.of(usingConvertsTo) : Optional.empty(), this.effects.build()
+                        );
+                        p.food(foodProperties);
+                    }
+                    if (origin != null) p.component(FOOD_ORIGIN, origin.name);
+                    return p;
+                });
+            if (lang != null) builder.lang(lang);
+            return builder.register();
+        }
+    }
+
+    private enum Origin {
+        NORTH_AMERICA,
+        SOUTH_AMERICA,
+        ASIA,
+        JAPAN,
+        GREECE,
+        EUROPE,
+        GERMANY,
+        UNITED_KINGDOM,
+        ITALY,
+        CANADA,
+        OCEANIA,
+        AFRICA,
+        MINECRAFT;
+
+        private final String name;
+
+        Origin() {
+            this.name = this.name().toLowerCase(Locale.ROOT);
+        }
     }
 }
