@@ -2,11 +2,20 @@ package com.pyzpre.createdeepfried.index;
 
 import static com.pyzpre.createdeepfried.CreateDeepfried.MOD_ID;
 import static com.pyzpre.createdeepfried.CreateDeepfried.REGISTRATE;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.ASIA;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.CANADA;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.EUROPE;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.GERMANY;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.GREECE;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.ITALY;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.JAPAN;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.MINECRAFT;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.NORTH_AMERICA;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.SOUTH_AMERICA;
+import static com.pyzpre.createdeepfried.index.CDItems.Origin.UNITED_KINGDOM;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
-import com.pyzpre.createdeepfried.item.DeepfriedItem;
-import com.pyzpre.createdeepfried.item.Yuca;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -47,64 +56,58 @@ public class CDItems {
             .persistent(Codec.STRING)
     );
 
-    public static final ItemEntry<DeepfriedItem> NONE = null,
-        RAW_CORN_DOG = i("raw_corn_dog", Origin.NORTH_AMERICA).food(4, 0.2f)
+    public static final ItemEntry<Item> NONE = null,
+        RAW_CORN_DOG = i("raw_corn_dog", NORTH_AMERICA).food(4, 0.2f)
             .effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
-        CORN_DOG = i("corn_dog", Origin.NORTH_AMERICA).food(8, 0.5f).register(),
-        RAW_CHICKEN_NUGGETS = i("raw_chicken_nuggets", Origin.NORTH_AMERICA).food(2, 0.2f)
+        CORN_DOG = i("corn_dog", NORTH_AMERICA).food(8, 0.5f).register(),
+        RAW_CHICKEN_NUGGETS = i("raw_chicken_nuggets", NORTH_AMERICA).food(2, 0.2f)
             .eatSeconds(0.8f).effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
-        CHICKEN_NUGGETS = i("chicken_nuggets", Origin.NORTH_AMERICA).food(4, 0.5f).register(),
-        YUCA_FRIES = i("yuca_fries", Origin.SOUTH_AMERICA).food(5, 0.4f).register(),
-        RAW_SPRINGROLL = i("raw_springroll", Origin.ASIA).food(4, 0.2f).register(),
-        SPRINGROLL = i("springroll", Origin.ASIA).food(10, 0.5f).register(),
-        RAW_TEMPURA = i("raw_tempura", Origin.JAPAN).food(4, 0.2f).register(),
-        TEMPURA = i("tempura", Origin.JAPAN).food(12, 0.4f).register(),
-        CALAMARI = i("calamari", Origin.GREECE).food(5, 0.5f).register(),
-        APPLE_SLICES = i("apple_slices", Origin.EUROPE).food(2, 0.3f).eatSeconds(0.8f).register(),
-        APFELKUCHLE = i("apfelkuchle", Origin.GERMANY).food(4, 0.3f).eatSeconds(0.8f).register(),
-        BERLINER = i("berliner", Origin.GERMANY).food(8, 0.2f).register(),
-        COATED_BERLINER = i("coated_berliner", Origin.GERMANY).food(9, 0.3f).register(),
-        COATED_HONEY_BERLINER = i("coated_honey_berliner", Origin.GERMANY).food(11, 0.6f).register(),
-        COATED_CHOCOLATE_BERLINER = i("coated_honey_berliner", Origin.GERMANY).food(13, 0.9f).register(),
-        HONEY_BERLINER = i("honey_filled_berliner", Origin.GERMANY).food(10, 0.5f).register(),
-        CHOCOLATE_BERLINER = i("chocolate_filled_berliner", Origin.GERMANY).food(12, 0.8f).register(),
-        DEEPFRIED_CHOCOLATE_BAR = i("deepfried_chocolate_bar", Origin.UNITED_KINGDOM).food(10, 0.8f).register(),
-        FISH_AND_CHIPS = i("fish_and_chips", Origin.UNITED_KINGDOM).food(12, 0.8f).register(),
-        FRIED_CHICKEN = i("fried_chicken", Origin.UNITED_KINGDOM).food(8, 0.8f).register(),
-        CHEESE_CURD = i("cheese_curd", Origin.CANADA).food(8, 0.7f).register(),
-        RAW_DONUT = i("raw_donut", Origin.NORTH_AMERICA).food(2, 0.2f)
+        CHICKEN_NUGGETS = i("chicken_nuggets", NORTH_AMERICA).food(4, 0.5f).register(),
+        YUCA = i("yuca", SOUTH_AMERICA).food(1, 0.2f).register(),
+        YUCA_FRIES = i("yuca_fries", SOUTH_AMERICA).food(5, 0.4f).register(),
+        RAW_SPRINGROLL = i("raw_springroll", ASIA).food(4, 0.2f).register(),
+        SPRINGROLL = i("springroll", ASIA).food(10, 0.5f).register(),
+        RAW_TEMPURA = i("raw_tempura", JAPAN).food(4, 0.2f).register(),
+        TEMPURA = i("tempura", JAPAN).food(12, 0.4f).register(),
+        CALAMARI = i("calamari", GREECE).food(5, 0.5f).register(),
+        APPLE_SLICES = i("apple_slices", EUROPE).food(2, 0.3f).eatSeconds(0.8f).register(),
+        APFELKUCHLE = i("apfelkuchle", GERMANY).food(4, 0.3f).eatSeconds(0.8f).register(),
+        BERLINER = i("berliner", GERMANY).food(8, 0.2f).register(),
+        COATED_BERLINER = i("coated_berliner", GERMANY).food(9, 0.3f).register(),
+        COATED_HONEY_BERLINER = i("coated_honey_berliner", GERMANY).food(11, 0.6f).register(),
+        COATED_CHOCOLATE_BERLINER = i("coated_honey_berliner", GERMANY).food(13, 0.9f).register(),
+        HONEY_BERLINER = i("honey_filled_berliner", GERMANY).food(10, 0.5f).register(),
+        CHOCOLATE_BERLINER = i("chocolate_filled_berliner", GERMANY).food(12, 0.8f).register(),
+        DEEPFRIED_CHOCOLATE_BAR = i("deepfried_chocolate_bar", UNITED_KINGDOM).food(10, 0.8f).register(),
+        FISH_AND_CHIPS = i("fish_and_chips", UNITED_KINGDOM).food(12, 0.8f).register(),
+        FRIED_CHICKEN = i("fried_chicken", UNITED_KINGDOM).food(8, 0.8f).register(),
+        CHEESE_CURD = i("cheese_curd", CANADA).food(8, 0.7f).register(),
+        RAW_DONUT = i("raw_donut", NORTH_AMERICA).food(2, 0.2f)
             .effect(MobEffects.HUNGER, 600, 0, 0.3f).register(),
-        DONUT = i("donut", Origin.NORTH_AMERICA).food(7, 0.2f).register(),
-        COATED_DONUT = i("coated_donut", Origin.NORTH_AMERICA).food(8, 0.3f).register(),
-        HONEY_GLAZED_DONUT = i("honey_glazed_donut", Origin.NORTH_AMERICA).food(9, 0.5f).register(),
-        CHOCOLATE_GLAZED_DONUT = i("chocolate_glazed_donut", Origin.NORTH_AMERICA).food(11, 0.8f).register(),
-        SWEET_BERRY_HONEY_GLAZED_DONUT = i("sweet_berry_honey_glazed_donut", Origin.NORTH_AMERICA).food(13, 0.8f).register(),
-        SWEET_BERRY_CHOCOLATE_GLAZED_DONUT = i("sweet_berry_chocolate_glazed_donut", Origin.NORTH_AMERICA).food(15, 0.8f).register(),
-        GLOW_BERRY_HONEY_GLAZED_DONUT = e("glow_berry_honey_glazed_donut", Origin.NORTH_AMERICA).food(13, 0.8f)
+        DONUT = i("donut", NORTH_AMERICA).food(7, 0.2f).register(),
+        COATED_DONUT = i("coated_donut", NORTH_AMERICA).food(8, 0.3f).register(),
+        HONEY_GLAZED_DONUT = i("honey_glazed_donut", NORTH_AMERICA).food(9, 0.5f).register(),
+        CHOCOLATE_GLAZED_DONUT = i("chocolate_glazed_donut", NORTH_AMERICA).food(11, 0.8f).register(),
+        SWEET_BERRY_HONEY_GLAZED_DONUT = i("sweet_berry_honey_glazed_donut", NORTH_AMERICA).food(13, 0.8f).register(),
+        SWEET_BERRY_CHOCOLATE_GLAZED_DONUT = i("sweet_berry_chocolate_glazed_donut", NORTH_AMERICA).food(15, 0.8f).register(),
+        GLOW_BERRY_HONEY_GLAZED_DONUT = i("glow_berry_honey_glazed_donut", NORTH_AMERICA).food(13, 0.8f)
             .effect(MobEffects.GLOWING, 100, 0, 1f).register(),
-        GLOW_BERRY_CHOCOLATE_GLAZED_DONUT = e("glow_berry_chocolate_glazed_donut", Origin.NORTH_AMERICA).food(15, 0.8f)
+        GLOW_BERRY_CHOCOLATE_GLAZED_DONUT = i("glow_berry_chocolate_glazed_donut", NORTH_AMERICA).food(15, 0.8f)
             .effect(MobEffects.GLOWING, 100, 0, 1f).register(),
-        LAVA_CHICKEN = e("lava_chicken", Origin.MINECRAFT).food(8, 0.8f)
+        LAVA_CHICKEN = i("lava_chicken", MINECRAFT).food(8, 0.8f)
             .effect(MobEffects.FIRE_RESISTANCE, 3600, 0, 1f).register(),
 
     FARMERS_DELIGHT = null,
-        RAW_PANZEROTTO = i("raw_panzerotto", Origin.ITALY).food(4, 0.4f).register(),
-        PANZEROTTO = i("panzerotto", Origin.ITALY).food(12, 0.8f).register(),
-        RAW_ONION_RINGS = i("raw_onion_rings", Origin.UNITED_KINGDOM).food(2, 0.4f).register(),
-        ONION_RINGS = i("onion_rings", Origin.UNITED_KINGDOM).food(4, 0.8f).register(),
-        BLOOMING_ONION = i("blooming_onion", Origin.NORTH_AMERICA).food(7, 0.8f).register(),
-        RAW_ARANCINI = i("raw_arancini", Origin.ITALY).food(2, 0.2f).register(),
-        ARANCINI = i("arancini", Origin.ITALY).food(10, 0.8f).register();
+        RAW_PANZEROTTO = i("raw_panzerotto", ITALY).food(4, 0.4f).register(),
+        PANZEROTTO = i("panzerotto", ITALY).food(12, 0.8f).register(),
+        RAW_ONION_RINGS = i("raw_onion_rings", UNITED_KINGDOM).food(2, 0.4f).register(),
+        ONION_RINGS = i("onion_rings", UNITED_KINGDOM).food(4, 0.8f).register(),
+        BLOOMING_ONION = i("blooming_onion", NORTH_AMERICA).food(7, 0.8f).register(),
+        RAW_ARANCINI = i("raw_arancini", ITALY).food(2, 0.2f).register(),
+        ARANCINI = i("arancini", ITALY).food(10, 0.8f).register();
 
-    public static final ItemEntry<Yuca> YUCA = new Builder<>("yuca", Yuca::new).origin(Origin.SOUTH_AMERICA)
-        .food(1, 0.2f).register();
-
-    private static Builder<DeepfriedItem> i(String id, Origin origin) {
-        return new Builder<>(id, (p) -> new DeepfriedItem(p, false)).origin(origin);
-    }
-
-    private static Builder<DeepfriedItem> e(String id, Origin origin) {
-        return new Builder<>(id, (p) -> new DeepfriedItem(p, true)).origin(origin);
+    private static Builder<Item> i(String id, Origin origin) {
+        return new Builder<>(id, Item::new).origin(origin);
     }
 
     @Setter
@@ -157,7 +160,7 @@ public class CDItems {
         }
     }
 
-    private enum Origin {
+    enum Origin {
         NORTH_AMERICA,
         SOUTH_AMERICA,
         ASIA,

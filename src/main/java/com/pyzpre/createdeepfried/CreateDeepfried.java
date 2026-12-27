@@ -9,15 +9,25 @@ import com.simibubi.create.foundation.item.TooltipModifier;
 
 import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffectUtil;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -29,11 +39,9 @@ public class CreateDeepfried {
         .setTooltipModifierFactory(item ->
             new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
                 .andThen(TooltipModifier.mapNull(KineticStats.create(item)))
+                .andThen(CreateDeepfried::effectsTooltip)
+                .andThen(CreateDeepfried::originTooltip)
         );
-
-    public static ResourceLocation asResource(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-    }
 
     public CreateDeepfried(IEventBus eventBus) {
         REGISTRATE.registerEventListeners(eventBus);
@@ -41,12 +49,44 @@ public class CreateDeepfried {
         CDItems.register(eventBus);
         LootTableInjections.register();
         CreateDeepfriedTabs.register(eventBus);
+
+        eventBus.addListener(CreateDeepfried::dataGen);
     }
 
-    private void dataGen(GatherDataEvent event) {
+    private static void dataGen(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+    }
+
+    public static ResourceLocation asResource(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    public static void originTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (stack.has(CDItems.FOOD_ORIGIN)) {
+            String origin = stack.get(CDItems.FOOD_ORIGIN);
+            event.getToolTip().add(1, Component.translatable("item.create_deepfried." + origin));
+        }
+    }
+
+    public static void effectsTooltip(ItemTooltipEvent event) {
+        Item item = event.getItemStack().getItem();
+        FoodProperties foodProperties = item.components().get(DataComponents.FOOD);
+        if (foodProperties == null) return;
+        for (FoodProperties.PossibleEffect effect : foodProperties.effects()) {
+            if (effect.probability() < 1) continue;
+            MobEffectInstance effectInstance = effect.effect();
+            MutableComponent effectText = Component.translatable(effectInstance.getDescriptionId());
+            if (effectInstance.getDuration() > 20) {
+                //noinspection resource
+                Level level = event.getContext().level();
+                effectText = Component.translatable("potion.withDuration", effectText,
+                    MobEffectUtil.formatDuration(effectInstance, 1, level == null ? 20 : level.tickRateManager().tickrate()));
+            }
+            event.getToolTip().add(1, effectText.withStyle(effectInstance.getEffect().value().getCategory().getTooltipFormatting()));
+        }
     }
 }

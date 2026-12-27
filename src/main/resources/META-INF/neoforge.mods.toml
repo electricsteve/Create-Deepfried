@@ -11,9 +11,6 @@ authors = "${mod_authors}"
 description = '''${mod_description}'''
 displayURL = "https://modrinth.com/mod/create-deepfried"
 
-[[mixins]]
-config = "${mod_id}.mixins.json"
-
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"

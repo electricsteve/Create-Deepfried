@@ -51,9 +51,7 @@
   "item.create_deepfried.tempura": "Tempura",
   "item.create_deepfried.united_kingdom": "§7European §f",
   "item.create_deepfried.yuca": "Yuca",
-  "item.create_deepfried.yuca.tooltip.part1": "Can be harvested from breaking ",
-  "item.create_deepfried.yuca.tooltip.part2": "Dead Bushes",
-  "item.create_deepfried.yuca.tooltip.part3": ".",
+  "item.create_deepfried.yuca.tooltip.summary": "Can be harvested from breaking _Dead Bushes_.",
   "item.create_deepfried.yuca_fries": "Yuca Fries",
   "itemGroup.create_deepfried": "Create: Deepfried"
 }
