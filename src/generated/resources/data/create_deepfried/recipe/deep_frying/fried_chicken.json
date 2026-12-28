@@ -3,18 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_deepfried:raw_chicken_nuggets"
+      "item": "minecraft:chicken"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
-  "processingTime": 100,
   "results": [
     {
-      "id": "create_deepfried:chicken_nuggets"
+      "id": "create_deepfried:fried_chicken"
     }
   ]
 }

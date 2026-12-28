@@ -3,17 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "tag": "c:cheese"
+      "item": "create_deepfried:raw_corn_dog"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:cheese_curd"
+      "id": "create_deepfried:corn_dog"
     }
   ]
 }

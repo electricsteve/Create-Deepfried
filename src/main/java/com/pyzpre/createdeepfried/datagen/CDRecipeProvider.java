@@ -67,6 +67,7 @@ public class CDRecipeProvider extends BaseRecipeProvider {
         GENERATORS.add(new CDMixingRecipeGen(output, registries));
         GENERATORS.add(new CDFillingRecipeGen(output, registries));
         GENERATORS.add(new CDDeployingRecipeGen(output, registries));
+        GENERATORS.add(new CDDeepFryingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 

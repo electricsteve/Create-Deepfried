@@ -3,17 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_bic_bit:sweet_dough"
+      "item": "minecraft:chicken"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
-      "fluid": "create_bic_bit:frying_oil"
+      "fluid": "minecraft:lava"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:berliner"
+      "id": "create_deepfried:lava_chicken"
     }
   ]
 }

@@ -3,17 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_deepfried:yuca"
+      "item": "create_deepfried:raw_chicken_nuggets"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:yuca_fries"
+      "id": "create_deepfried:chicken_nuggets"
     }
   ]
 }

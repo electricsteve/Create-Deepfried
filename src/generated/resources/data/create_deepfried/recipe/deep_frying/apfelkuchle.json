@@ -3,18 +3,17 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "create_deepfried:raw_corn_dog"
+      "item": "create_deepfried:apple_slices"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
-  "processingTime": 100,
   "results": [
     {
-      "id": "create_deepfried:corn_dog"
+      "id": "create_deepfried:apfelkuchle"
     }
   ]
 }
