@@ -26,6 +26,7 @@ dependencyResolutionManagement {
             "dev.engine-room.flywheel"
         ) // Create, Ponder, Flywheel
         strictMaven("https://maven.electricsteve.dev/releases", "com.pyzpre") // Bitterballen
+        strictMaven("https://maven.blamejared.com/", "Blamejared", "mezz.jei", "net.mezzdev.config") // JEI
         strictMaven("https://maven.ithundxr.dev/snapshots", "IThundxr", "com.tterrag.registrate") // Registrate
         strictMaven("https://www.cursemaven.com/", "CurseForge", "curse.maven")
         strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")

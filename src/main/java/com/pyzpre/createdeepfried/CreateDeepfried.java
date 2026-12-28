@@ -1,5 +1,7 @@
 package com.pyzpre.createdeepfried;
 
+import com.pyzpre.createdeepfried.datagen.CDItemTagsProvider;
+import com.pyzpre.createdeepfried.datagen.CDRecipeProvider;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
@@ -16,6 +18,7 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.food.FoodProperties;
@@ -71,6 +74,8 @@ public class CreateDeepfried {
             }
         });
         generator.addProvider(event.includeServer(), new CDItemTagsProvider(output, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
+        generator.addProvider(event.includeServer(), new CDRecipeProvider(output, lookupProvider));
+        CDRecipeProvider.registerAllProcessing(generator, output, lookupProvider);
     }
 
     public static void lootTableModifications(LootTableLoadEvent event) {
@@ -126,5 +131,9 @@ public class CreateDeepfried {
         provider.add("origin.create_deepfried.oceania", "§7Oceanian §f");
         provider.add("origin.create_deepfried.south_america", "§7South American §f");
         provider.add("origin.create_deepfried.united_kingdom", "§7European §f");
+    }
+
+    public static ResourceLocation asResource(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

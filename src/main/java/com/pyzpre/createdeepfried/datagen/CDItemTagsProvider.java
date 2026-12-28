@@ -1,5 +1,7 @@
-package com.pyzpre.createdeepfried;
+package com.pyzpre.createdeepfried.datagen;
 
+import com.pyzpre.createdeepfried.CDTags;
+import com.pyzpre.createdeepfried.CreateDeepfried;
 import com.simibubi.create.compat.Mods;
 
 import net.minecraft.core.HolderLookup;
