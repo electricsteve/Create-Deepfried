@@ -2,7 +2,7 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "create:wheat_flour"
+      "tag": "c:flours/wheat"
     },
     {
       "item": "minecraft:chicken"
@@ -10,8 +10,8 @@
   ],
   "results": [
     {
-      "id": "create_deepfried:raw_chicken_nuggets",
-      "count": 2
+      "count": 2,
+      "id": "create_deepfried:raw_chicken_nuggets"
     }
   ]
 }

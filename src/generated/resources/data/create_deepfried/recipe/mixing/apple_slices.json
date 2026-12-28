@@ -7,8 +7,8 @@
   ],
   "results": [
     {
-      "id": "create_deepfried:apple_slices",
-      "count": 2
+      "count": 2,
+      "id": "create_deepfried:apple_slices"
     }
   ]
 }

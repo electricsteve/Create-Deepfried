@@ -2,18 +2,18 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "tag": "c:raw_meat"
+      "tag": "c:foods/raw_meat"
     },
     {
-      "item": "create:wheat_flour"
+      "tag": "c:flours/wheat"
     },
     {
       "item": "minecraft:stick"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "minecraft:milk"
+      "tag": "c:milk"
     }
   ],
   "results": [
