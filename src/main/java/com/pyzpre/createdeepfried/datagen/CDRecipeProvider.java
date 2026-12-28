@@ -65,6 +65,7 @@ public class CDRecipeProvider extends BaseRecipeProvider {
 
     public static void registerAllProcessing(DataGenerator gen, PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         GENERATORS.add(new CDMixingRecipeGen(output, registries));
+        GENERATORS.add(new CDFillingRecipeGen(output, registries));
 
         gen.addProvider(true, new DataProvider() {
 

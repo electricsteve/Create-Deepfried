@@ -5,14 +5,14 @@
       "item": "create_deepfried:coated_berliner"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "create:chocolate"
+      "tag": "c:honey"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:coated_chocolate_berliner"
+      "id": "create_deepfried:coated_honey_berliner"
     }
   ]
 }

@@ -5,14 +5,14 @@
       "item": "create_deepfried:donut"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:tag",
       "amount": 250,
-      "fluid": "create:chocolate"
+      "tag": "c:honey"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:chocolate_glazed_donut"
+      "id": "create_deepfried:honey_glazed_donut"
     }
   ]
 }
