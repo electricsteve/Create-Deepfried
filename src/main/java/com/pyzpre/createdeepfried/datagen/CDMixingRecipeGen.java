@@ -44,6 +44,7 @@ public class CDMixingRecipeGen extends MixingRecipeGen {
             itemInput(CDTags.Items.SPRINGROLL_INGREDIENT.tag), itemInput(Items.PORKCHOP));
         create(false, itemOutput(CDItems.RAW_TEMPURA), itemInput(AllTags.AllItemTags.FOODS_DOUGH_WHEAT.tag),
             itemInput(ItemTags.FISHES), itemInput(CDTags.Items.VEGETABLES.tag));
+
         create("raw_arancini", b -> b.output(CDItems.RAW_ARANCINI)
             .require(ModItems.RICE.get()).require(CBTags.Items.CHEESE.tag)
             .whenModLoaded(Mods.FARMERSDELIGHT.id()));

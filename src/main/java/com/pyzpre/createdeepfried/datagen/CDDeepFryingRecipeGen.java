@@ -8,6 +8,7 @@ import com.pyzpre.createdeepfried.CDItems;
 import com.pyzpre.createdeepfried.CDTags;
 import com.pyzpre.createdeepfried.CreateDeepfried;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.compat.Mods;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
@@ -21,6 +22,8 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.concurrent.CompletableFuture;
+
+import vectorwing.farmersdelight.common.registry.ModItems;
 
 public class CDDeepFryingRecipeGen extends DeepFryingRecipeGen {
     public CDDeepFryingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
@@ -39,6 +42,11 @@ public class CDDeepFryingRecipeGen extends DeepFryingRecipeGen {
         heated(CDItems.RAW_SPRINGROLL, CDItems.SPRINGROLL);
         heated(CDItems.RAW_TEMPURA, CDItems.TEMPURA);
         heated(CDItems.YUCA, CDItems.YUCA_FRIES);
+
+        heatedFd(CDItems.RAW_ARANCINI, CDItems.ARANCINI);
+        heatedFd(ModItems.ONION.get(), CDItems.BLOOMING_ONION);
+        heatedFd(CDItems.RAW_ONION_RINGS, CDItems.ONION_RINGS);
+        heatedFd(CDItems.RAW_PANZEROTTO, CDItems.PANZEROTTO);
     }
 
     private void heated(ItemLike raw, ItemLike fried, FlowingFluid fluid) {
@@ -47,6 +55,15 @@ public class CDDeepFryingRecipeGen extends DeepFryingRecipeGen {
             .require(raw)
             .require(fluid, 125)
             .output(fried));
+    }
+
+    private void heatedFd(ItemLike raw, ItemLike fried) {
+        create(RegisteredObjectsHelper.getKeyOrThrow(fried.asItem()).getPath(), b -> b
+            .requiresHeat(HeatCondition.HEATED)
+            .require(raw)
+            .require(CBFluids.FRYING_OIL.get(), 125)
+            .output(fried)
+            .whenModLoaded(Mods.FARMERSDELIGHT.id()));
     }
 
     private void heated(ItemLike raw, ItemLike fried) {

@@ -1,25 +1,25 @@
 {
-  "type": "create_bic_bit:deep_frying",
-  "heat_requirement": "heated",
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
       "modid": "farmersdelight"
     }
   ],
+  "type": "create_bic_bit:deep_frying",
+  "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "farmersdelight:onion"
+      "item": "create_deepfried:raw_onion_rings"
     },
     {
-      "type": "fluid_stack",
+      "type": "neoforge:single",
       "amount": 125,
       "fluid": "create_bic_bit:frying_oil"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:blooming_onion"
+      "id": "create_deepfried:onion_rings"
     }
   ]
 }
