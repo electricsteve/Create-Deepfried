@@ -38,6 +38,9 @@ dependencies {
     // Bitterballen
     implementation("com.pyzpre:create-bitterballen:${bitterballenVersion}")
 
+    // Data generation
+    implementation("maven.modrinth:R2OftAxM:XTVZDOol") // Farmer's delight
+
     // TODO: remove jei & mezzconfig at next bitterballen release
     localRuntime("maven.modrinth:u6dRKJwZ:Eynzc0hl") // JEI
     localRuntime("maven.modrinth:7tEfOcA7:SRjy4ICI") // MezzConfig

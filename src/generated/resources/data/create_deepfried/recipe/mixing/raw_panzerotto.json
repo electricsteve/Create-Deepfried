@@ -8,16 +8,18 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "farmersdelight:wheat_dough"
+      "tag": "c:foods/dough/wheat"
     },
     {
-      "item": "farmersdelight:onion"
+      "item": "farmersdelight:tomato_sauce"
+    },
+    {
+      "tag": "c:cheese"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:raw_onion_rings",
-      "count": 2
+      "id": "create_deepfried:raw_panzerotto"
     }
   ]
 }

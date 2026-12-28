@@ -8,10 +8,7 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "create:dough"
-    },
-    {
-      "item": "farmersdelight:tomato_sauce"
+      "item": "farmersdelight:rice"
     },
     {
       "tag": "c:cheese"
@@ -19,7 +16,7 @@
   ],
   "results": [
     {
-      "id": "create_deepfried:raw_panzerotto"
+      "id": "create_deepfried:raw_arancini"
     }
   ]
 }

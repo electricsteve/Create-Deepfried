@@ -8,10 +8,10 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "create:dough"
+      "tag": "c:foods/dough/wheat"
     },
     {
-      "item": "create:wheat_flour"
+      "tag": "c:flours/wheat"
     },
     {
       "item": "farmersdelight:onion"
@@ -19,8 +19,8 @@
   ],
   "results": [
     {
-      "id": "create_deepfried:raw_onion_rings",
-      "count": 2
+      "count": 2,
+      "id": "create_deepfried:raw_onion_rings"
     }
   ]
 }

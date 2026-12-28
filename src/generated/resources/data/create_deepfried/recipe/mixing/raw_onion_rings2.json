@@ -8,16 +8,16 @@
   "type": "create:mixing",
   "ingredients": [
     {
-      "item": "farmersdelight:rice"
+      "item": "farmersdelight:wheat_dough"
     },
     {
-      "tag": "c:cheese"
+      "item": "farmersdelight:onion"
     }
   ],
   "results": [
     {
-      "id": "create_deepfried:raw_arancini",
-      "count": 1
+      "count": 2,
+      "id": "create_deepfried:raw_onion_rings"
     }
   ]
 }
