@@ -8,10 +8,10 @@
       "item": "minecraft:stick"
     }
   ],
+  "keep_held_item": true,
   "results": [
     {
       "id": "create_deepfried:raw_donut"
     }
-  ],
-  "keepHeldItem": true
+  ]
 }
