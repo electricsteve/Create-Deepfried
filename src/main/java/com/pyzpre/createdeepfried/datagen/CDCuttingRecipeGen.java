@@ -1,7 +1,7 @@
 package com.pyzpre.createdeepfried.datagen;
 
-import com.pyzpre.createbitterballen.CreateBitterballen;
 import com.pyzpre.createdeepfried.CDItems;
+import com.pyzpre.createdeepfried.CreateDeepfried;
 import com.simibubi.create.api.data.recipe.BaseRecipeProvider;
 import com.simibubi.create.foundation.data.recipe.Mods;
 
@@ -21,7 +21,7 @@ import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 
 public class CDCuttingRecipeGen extends BaseRecipeProvider {
     public CDCuttingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, CreateBitterballen.MOD_ID);
+        super(output, registries, CreateDeepfried.MOD_ID);
 
         create("apple_slices", c(Items.APPLE, CommonTags.Items.TOOLS_KNIFE, CDItems.APPLE_SLICES, 2));
     }
