@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- fix: cutting recipe namespace
+
 ## 0.2.0
 
 - yuca drop chance decreased 30% → 10%
